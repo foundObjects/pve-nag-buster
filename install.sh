@@ -2,7 +2,7 @@
 # shellcheck disable=SC2064
 set -eu
 
-# pve-nag-buster (v04) https://github.com/foundObjects/pve-nag-buster
+# pve-nag-buster (v05) https://github.com/enginefeeder101/pve-nag-buster
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
 # Removes Proxmox VE 6.x+ license nags automatically after updates
@@ -115,7 +115,7 @@ _install() {
     tempd="$(mktemp -d)" &&
       trap "echo 'Cleaning up temporary files ...'; rm -f $tempd/*; rmdir $tempd" EXIT
     temp="$tempd/pve-nag-buster.sh"
-    wget https://raw.githubusercontent.com/foundObjects/pve-nag-buster/master/pve-nag-buster.sh \
+    wget https://raw.githubusercontent.com/enginefeeder101/pve-nag-buster/master/pve-nag-buster.sh \
       -q --show-progress -O "$temp"
   fi
   echo "Installing hook script as /usr/share/pve-nag-buster.sh"
@@ -136,28 +136,28 @@ _install() {
 # Important: if you're not me you should probably decode this and read it to make sure I'm not doing
 #            something malicious like mining dogecoin or stealing your valuable cat pictures
 
-# pve-nag-buster.sh (v04) encoded below:
+# pve-nag-buster.sh (v05) encoded below:
 
 emit_script() {
   base64 -d << 'YEET' | unxz
-/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4AYGA5ZdABGIQkY99BY0cwoNj8U0dcgowbs41qLC+aej
-mGQYj9kDeUYQYXlWIuqhoJLO08e8hIe8MoGJqvcVxM5VQehFNPqq4OH1KhbHgYGz5QSdcYFBPv2D
-jY49io85pCEdBXRw6wLkkTOpm7NoQQs6ZJ5F+vtHWz70HmnRfNhHpjrb16GcK0ERg/VLAx58EUIU
-t9OVgypxnKVdJL7/XxL/nUYLT65sn6ZQvKn4HpuPvK5eKgjZfBYJ3Q0CPDeFlXWIew43sqJTwmlX
-drWBSOlU6yMbmhWTJvfLpK9UfBAh6Qwp6UJ6i0Hbwe+d8qKO/SQ1Ciz6qDbM/cLTIENPYvVjlqzV
-jDmBtzdGMfqXXuFbtNB1uIJVUd3o1rRgH0Pau7yYXZVjDxJ5a32NnSwbbxsYqvcDc5QARfe321vH
-ICPQMtds3p/nuCpmMNex8SorApU6X0jvw18w9uMIF7dE2tk0Ge58qiIOH/+V2uVZzAUAUpTa7Gb8
-0aKWiai6f4bMXfLwvUOiDOucGAW2mMzXClpI7m4jrBy+TjSjPSR1JvS2e9ppcVH2vwcXdUOxxybB
-aDCozlkd9DecONOygFJz7J+V323Oe/kocpUmrZjsQTv0kIveFoPKTTkVYX7JPhePK4FJ884pSafp
-D+KYD3iGv3QqUt0rJBFP1IHhCKsRBNAGgDEaWUUCpT7XVRgGnhXcbQYyegBik+zenQOK6VV/t61Y
-S4Jy/U332GBwLIFRjJotutij5xQmly2AnADFu5LauI9Ud8/JaR9A/AnY05eP8LbotD5oAZf973pI
-UJ5kAdMn+tgw4OP26QC35iaDK/EPWNOyz+1pjrfY/cybwBjwstmu4BaTdbNzb3im39wIX7wOcX8e
-NCixn7Q/gi9gDK+i0Ulfi5R20+QenkgNssOJ3kLfhuutsj5mYJ6wYeEE0mshgzDuXK2fW+ehHqtS
-SOTIUn3cTl74GhjX9tlotUaFGdt/yR/8N8TDzc9dRd7As9Eg4gKfP6pnZJnutTB7k7feponsA+3h
-Qbgm0NdjrxL93IdmB6cgJnMUm/A6GJTv5UynUDYwjZO82rUl3zkVGfu5nNKyEWN7K5gfRBi2l5oQ
-kckHNZJwTLt7Vta4OAfd5fraF37aRquLfrI0TGU+wHAqKpwoBpU3YOZ7o5//2CEVk7vrz5O4N6e4
-erl0B2a6XTQ2u/ICDkCLaA2q4FIbMtlCsNHjkKPV5xQO+/maKQAAABUX772XxF0fAAGyB4cMAABV
-zeNfscRn+wIAAAAABFla
+/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4AcmA7hdABGIQkY99BY0cwoNj8U0dcgowbs41qLC+aej
+mGQYj9kDeUYQYXlb2YqhoJLO08e8hIe8MoGJqvcVxM5G6ZvUz7ePkwF3gJpvIAJhut5v6+j8B5SO
+jtGWaGtQqBztMccR+MsWGA9oJ+huNWWoN/GlDKPSTh3mDiV9QVqUV5eIa84b9Co9KaPbvyjTNrzV
+NWSMTbDUXwKfWyzCBsEAkeDRa4Ed0xwXZtUKPrqorLTWkt3tnoXiCaHJXot9LH7DYkR8MUFMmyjS
+hxiKI/iV0HaJbkzKZoULvamyOzpI8X4KL/K2oNt7loCRVNA9eCqqkVA9OyCiZHT2z8XzrChO6/9Q
+yzlpKcDtQ8z2AlsvWuFJjak3hMV3EhO1By8y3tcb6HUm8Goug9IU6x6/BEzx8vHqbq7Uskov+kO7
+EK8GClQJwEP/KcqDs/YaNmx6tY553ALt5zTjciMKkOS/hpWZoKCH0smAeZRukDg3g9fDzFYbcujk
+XPU7tPFRGm7HbAuK6aGNkWkgEQdpCNMJNmiiW8yYHWEgilUuX0pSlQmzOJibcctY7KifeMP0vzTy
+sabfRl4AhAj0OVtlKKlpnJ6xjOtj3XrcL33480T32KGPxvUt5rWdind6z0NpKfBHLO3vg+a24PVT
+iJFoo1gaOpCG4OM+cGqPNGHFw+DDcDxEwbyqBpNWh+JSnnqXfMYmOFihz/etzRXERmVSWGebxxcp
+wktepdBKT+jo8tNuLzh6Cv4qnwzvZmDcVP1j9v1owr+gNP3+rXys92raJf+9fvTQSrv76KertiJm
+vwhEAhEhdzU6/brGP24lESN6houT9Su7Qc1TebzLtYBeoeWHNa/uWiwmHFrDBKYxESnaZajGo5Zn
+rp54XBMVaWPleRp8k8N+TbeT3MQ0BihXCEYuWkzTQy2QOEqJALr60NupKQoiiAyHbbzPpmr8qPwL
+XSrqE1DSTt4Z5qXauxiyXku8PXKVyCQqsmXbYKqxy7/WYzm02+wWTJypzs0YBI4/uJx6MrndqvNx
+SOoxU2+z9iC9L85NYsRUdRwND48bdDydB3uG+GK/JQvGN8qCxiqfePdO9L47ESFXFzRehC4L64UP
+su0ZLf05l8z+stnwywCgeBkirFl4joAXs6Ev2iSRlDUFec7hSvN4UMkhVC8/SPeYuHXHBhKlI0yb
++Uwpf5AEDGygfj1tn28G1xYA/XInV35+G/ORntq3yf0CI75hmnIbglkNOYmBdsp8Jued6nR4ROTb
+ul9NZzah01jo3lnKD2sAE3kuV74tQbQAAdQHpw4AAEJa+CKxxGf7AgAAAAAEWVo=
 YEET
 }
 

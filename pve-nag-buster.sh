@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# pve-nag-buster.sh (v04) https://github.com/foundObjects/pve-nag-buster
+# pve-nag-buster.sh (v05) https://github.com/enginefeeder101/pve-nag-buster
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
 # Removes Proxmox VE 6.x+ license nags automatically after updates
@@ -28,6 +28,15 @@ SCRIPT="$(basename "$0")"
 if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
   echo "$SCRIPT: Removing Nag ..."
   sed -i.orig "s/$NAGTOKEN/false/g" "$NAGFILE"
+  systemctl restart pveproxy.service
+fi
+
+NAGTOKEN="data?.status.toLowerCase() === 'active'"
+NAGFILE="/usr/share/pve-manager/js/pvemanagerlib.js"
+
+if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
+  echo "$SCRIPT: Removing Nag ..."
+  sed -i.orig "s/$NAGTOKEN/true/g" "$NAGFILE"
   systemctl restart pveproxy.service
 fi
 

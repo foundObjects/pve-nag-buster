@@ -1,5 +1,7 @@
 ## pve-nag-buster 
-https://github.com/foundObjects/pve-nag-buster
+https://github.com/enginefeeder101/pve-nag-buster
+
+See also the [Proxmox Backup Server version](https://github.com/enginefeeder101/pve-nag-buster/tree/pbs)
 
 `pve-nag-buster` is a dpkg hook script that persistently removes license nags
 from Proxmox VE 6.x and up. Install it once and you won't see another license
@@ -25,7 +27,7 @@ packages installed with PVE by default.
 
 ### Installation
 ```sh
-wget https://raw.githubusercontent.com/foundObjects/pve-nag-buster/master/install.sh
+wget https://raw.githubusercontent.com/enginefeeder101/pve-nag-buster/master/install.sh
 
 # Always read scripts downloaded from the internet before running them with sudo
 sudo bash install.sh
@@ -36,7 +38,7 @@ chmod +x install.sh && sudo ./install.sh
 
 With Git:
 ```sh
-git clone https://github.com/foundObjects/pve-nag-buster.git
+git clone https://github.com/enginefeeder101/pve-nag-buster.git
 
 # Always read scripts downloaded from the internet before running them with sudo
 cd pve-nag-buster && sudo ./install.sh
@@ -64,10 +66,11 @@ encoded copy to stdout and quits. To install using the stored copy just run
 
 - John McLaren for his [blog post](https://www.reddit.com/user/seaqueue) documenting the web gui patch.
 - [Marlin Sööse](https://github.com/msoose) for the update for PVE 6.3+
+- [foundObjects](https://github.com/foundObjects/pve-nag-buster) for the root of this fork
 
 ### Contact:
 
-[Open an issue](https://github.com/foundObjects/pve-nag-buster/issues) on GitHub
+[Open an issue](https://github.com/enginefeeder101/pve-nag-buster/issues) on GitHub
 
 Please get in touch if you find a way to improve anything, otherwise enjoy!
 
