@@ -44,7 +44,7 @@ cd pve-nag-buster && sudo ./install.sh
 
 ### Uninstall:
 ```sh
-sudo ./install.sh --uninstall
+sudo bash ./install.sh --uninstall
 # remove /etc/apt/sources.list.d/pve-no-subscription.list if desired
 ```
 
