@@ -19,7 +19,8 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-NAGTOKEN="data.status.toLowerCase() !== 'active'"
+NAGTOKEN="if (btn !== 'ok')"
+NAGREPLACE="if (true)"
 NAGFILE="/usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js"
 SCRIPT="$(basename "$0")"
 
@@ -27,7 +28,7 @@ SCRIPT="$(basename "$0")"
 
 if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
   echo "$SCRIPT: Removing Nag ..."
-  sed -i.orig "s/$NAGTOKEN/false/g" "$NAGFILE"
+  sed -i.orig "s/$NAGTOKEN/$NAGREPLACE/g" "$NAGFILE"
   systemctl restart pveproxy.service
 fi
 
