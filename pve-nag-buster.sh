@@ -43,7 +43,8 @@ inblock && /Ext\.Msg\.show/ {
     print
 }
 ' "$NAGFILE" > "$NAGFILE.tmp" && mv "$NAGFILE.tmp" "$NAGFILE"
-
+systemctl restart pveproxy.service
+  
 # disable paid repo list
 
 PAID_BASE="/etc/apt/sources.list.d/pve-enterprise"
