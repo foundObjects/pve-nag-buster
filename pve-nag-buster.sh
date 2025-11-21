@@ -19,23 +19,37 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
-NAGTOKEN="data.status.toLowerCase() !== 'active'"
 NAGFILE="/usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js"
 SCRIPT="$(basename "$0")"
 
 # disable license nag: https://johnscs.com/remove-proxmox51-subscription-notice/
 
-if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
-  echo "$SCRIPT: Removing Nag ..."
-  sed -i.orig "s/$NAGTOKEN/false/g" "$NAGFILE"
-  systemctl restart pveproxy.service
-fi
-
+echo "$SCRIPT: Removing Nag ..."
+awk '
+/res.data.status.toLowerCase\(\) !== '\''active'\''/ {
+    inblock = 1
+}
+inblock && /return;/ {
+    hasreturn = 1
+}
+inblock && /Ext\.Msg\.show/ {
+    if (!hasreturn) {
+        print "    return;";
+        hasreturn = 1
+    }
+    inblock = 0
+}
+{
+    print
+}
+' "$NAGFILE" > "$NAGFILE.tmp" && mv "$NAGFILE.tmp" "$NAGFILE"
+systemctl restart pveproxy.service
+  
 # disable paid repo list
 
 PAID_BASE="/etc/apt/sources.list.d/pve-enterprise"
 
-if [ -f "$PAID_BASE.list" ]; then
+if [ -f "$PAID_BASE.sources" ]; then
   echo "$SCRIPT: Disabling PVE paid repo list ..."
-  mv -f "$PAID_BASE.list" "$PAID_BASE.disabled"
+  mv -f "$PAID_BASE.sources" "$PAID_BASE.sources.disabled"
 fi
