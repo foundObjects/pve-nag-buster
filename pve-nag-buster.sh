@@ -24,14 +24,25 @@ SCRIPT="$(basename "$0")"
 
 # disable license nag: https://johnscs.com/remove-proxmox51-subscription-notice/
 
-if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
-  echo "$SCRIPT: Removing Nag ..."
-  sed -i "/res\.data\.status\.toLowerCase() !== 'active'/,/Ext\.Msg\.show/ {
-    /return;/b          
-    /Ext\.Msg\.show/ i\                 return;
-  }" "$NAGFILE"
-  systemctl restart pveproxy.service
-fi
+echo "$SCRIPT: Removing Nag ..."
+awk '
+/res.data.status.toLowerCase\(\) !== '\''active'\''/ {
+    inblock = 1
+}
+inblock && /return;/ {
+    hasreturn = 1
+}
+inblock && /Ext\.Msg\.show/ {
+    if (!hasreturn) {
+        print "    return;";
+        hasreturn = 1
+    }
+    inblock = 0
+}
+{
+    print
+}
+' "$NAGFILE" > "$NAGFILE.tmp" && mv "$NAGFILE.tmp" "$NAGFILE"
 
 # disable paid repo list
 
