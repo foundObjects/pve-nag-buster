@@ -26,7 +26,8 @@ SCRIPT="$(basename "$0")"
 
 if grep -qs "$NAGTOKEN" "$NAGFILE" > /dev/null 2>&1; then
   echo "$SCRIPT: Removing Nag ..."
-  sed -i.orig "/res\.data\.status\.toLowerCase() !== 'active'/,/Ext\.Msg\.show/ {
+  sed -i "/res\.data\.status\.toLowerCase() !== 'active'/,/Ext\.Msg\.show/ {
+    /return;/b          # falls bereits return im Block: abbrechen
     /Ext\.Msg\.show/ i\                 return;
   }" "$NAGFILE"
   systemctl restart pveproxy.service
