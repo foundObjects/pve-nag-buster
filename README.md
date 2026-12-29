@@ -13,6 +13,14 @@ means. High quality open source software like Proxmox needs our support!
 
 ### News:
 
+v07: fixed a bug where every run after a successful patch reported "nag text
+present but pattern did not match" and exited with an error, because the popup
+text stays in the file. The patch now leaves a `/* pve-nag-buster */` marker
+next to its `false` and the script uses that to see the file is already patched.
+A host patched by v06 has no marker, so it keeps showing that warning until
+`proxmox-widget-toolkit` is upgraded or reinstalled
+(`apt-get install --reinstall proxmox-widget-toolkit`); the hook then patches it again with the marker.
+
 v06: updated for PVE 9 (trixie). The APT repository handling is now opt-in
 (`--repos`) and no longer runs by default or from the dpkg hook; pveproxy is
 no longer restarted; no `/tmp` flag file. The pattern is based on the current

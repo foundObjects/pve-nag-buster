@@ -1,7 +1,10 @@
 #!/bin/sh
 
-_VERS="v06"
-_BRANCH=$(git rev-parse --abbrev-ref HEAD) >/dev/null 2>&1  ||
+_VERS="v07"
+# branch the download URLs point at; set RELEASE_BRANCH when releasing from a
+# feature branch, e.g. RELEASE_BRANCH=master ./make-release.sh
+_BRANCH="${RELEASE_BRANCH:-}"
+[ -n "$_BRANCH" ] || _BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) ||
   { echo "can't poll branch, defaulting to master" && _BRANCH="master"; }
 
 # update versions before packing install.sh

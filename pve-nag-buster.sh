@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# pve-nag-buster.sh (v06) https://github.com/enginefeeder101/pve-nag-buster
+# pve-nag-buster.sh (v07) https://github.com/enginefeeder101/pve-nag-buster
 # Copyright (C) 2019 /u/seaQueue (reddit.com/u/seaQueue)
 #
 # Removes the Proxmox VE 6.x - 9.x license nag automatically after updates
@@ -47,12 +47,17 @@ APT_DIR="/etc/apt/sources.list.d"
 # The mobile UI (pve-manager www/mobile) has no subscription check.
 # The regex needs to stay in sync with the PVE source; if it stops matching the
 # script reports it and leaves the file alone.
+# The patch writes this marker next to its "false": it tells a patched file from one whose code changed.
+MARK="/* pve-nag-buster */"
 NAG_RE="(?:\\bres\\s*\\.\\s*)?\\bdata\\s*\\.\\s*status\\s*\\.\\s*toLowerCase\\s*\\(\\s*\\)\\s*!==\\s*'active'"
 
 patch_nag() {
   if [ ! -f "$NAGFILE" ]; then
     echo "$SCRIPT: $NAGFILE not found, not a PVE/PBS host? Nothing to do." >&2
     return 0
+  fi
+  if grep -qF "$MARK" "$NAGFILE"; then
+    return 0 # already patched: the nag text stays in the file, behind "false $MARK"
   fi
   if ! perl -0777 -ne "exit(!/$NAG_RE/)" "$NAGFILE"; then
     if grep -q "No valid subscription" "$NAGFILE"; then
@@ -71,8 +76,9 @@ patch_nag() {
   # shellcheck disable=SC2064
   trap "rm -f '$tmp'" EXIT
   cp -p "$NAGFILE" "$tmp"
-  perl -0777 -pe "s/$NAG_RE/false/g" "$NAGFILE" > "$tmp"
-  if perl -0777 -ne "exit(/$NAG_RE/ || !/false/)" "$tmp"; then
+  perl -0777 -pe "s{$NAG_RE}{false $MARK}g" "$NAGFILE" > "$tmp"
+  # not empty (a failed rewrite), the pattern is gone and the marker is there
+  if [ -s "$tmp" ] && perl -0777 -ne "exit(/$NAG_RE/ || index(\$_, '$MARK') < 0)" "$tmp"; then
     mv -f "$tmp" "$NAGFILE"
     trap - EXIT
     echo "$SCRIPT: Done. Hard-refresh the browser (Ctrl+F5) to load the patched file."
